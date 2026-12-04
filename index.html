@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c3a">
+  <title>LABORA | راهنمای تجهیزات آزمایشگاهی</title>
+  <style>
+    :root{--ink:#183331;--muted:#637875;--bg:#f4f8f6;--card:#fff;--green:#176b5b;--mint:#dff2eb;--line:#dce8e2}
+    *{box-sizing:border-box} body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+    header{background:linear-gradient(135deg,#123c3a,#176b5b);color:white;padding:28px 18px 34px}
+    .wrap{max-width:1080px;margin:auto;padding:0 16px}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{font-size:25px;font-weight:800;letter-spacing:2px}.tag{font-size:12px;color:#d4eee5}
+    .hero{padding:36px 0 12px}.hero h1{font-size:clamp(25px,5vw,42px);line-height:1.45;margin:0 0 10px}
+    .hero p{max-width:650px;color:#e0f0eb;margin:0}
+    main{padding:24px 0 55px}.tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+    input,select{font:inherit;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:white;color:var(--ink)}
+    input{flex:1;min-width:190px}select{min-width:145px}
+    .intro{background:var(--mint);border:1px solid #cce8dc;padding:14px 16px;border-radius:14px;margin-bottom:20px;color:#24584d}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 5px 18px #173c3210}
+    .emoji{font-size:34px;background:#edf7f2;width:60px;height:60px;border-radius:15px;display:grid;place-items:center}
+    .card h2{font-size:18px;margin:10px 0 3px}.category{font-size:12px;color:var(--green);font-weight:bold}
+    .card p{font-size:14px;color:var(--muted);margin:7px 0 12px}
+    button{border:0;border-radius:10px;background:var(--green);color:white;padding:9px 14px;font:inherit;cursor:pointer}
+    button:hover{filter:brightness(1.08)}
+    .empty{display:none;text-align:center;padding:30px;color:var(--muted)}
+    footer{text-align:center;color:var(--muted);font-size:12px;padding:22px;border-top:1px solid var(--line)}
+    dialog{border:0;border-radius:18px;max-width:520px;width:calc(100% - 30px);padding:22px;color:var(--ink);box-shadow:0 15px 50px #0003}
+    dialog::backdrop{background:#102b28aa}dialog h2{margin-top:0}
+    .close{background:#e8f1ed;color:var(--ink);margin-top:12px}
+    @media(max-width:520px){header{padding-top:20px}.hero{padding-top:26px}.tools{display:grid}.tools input,.tools select{width:100%}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav><div><div class="brand">LABORA</div><div class="tag">LEARN • EXPLORE • DISCOVER</div></div><div aria-label="آموزش آزمایشگاهی">⚗️</div></nav>
+    <section class="hero">
+      <h1>دنیای تجهیزات آزمایشگاهی را کشف کن</h1>
+      <p>راهنمایی ساده و آموزشی برای آشنایی با ابزارهای رایج آزمایشگاه، کاربرد هر وسیله و نکات مهم استفاده ایمن از آن.</p>
+    </section>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">🔎 نام وسیله را جست‌وجو کن یا دسته‌بندی موردنظرت را انتخاب کن. برای دیدن توضیحات، روی «مشاهده کاربرد» بزن.</div>
+  <div class="tools">
+    <input id="search" type="search" placeholder="جست‌وجوی وسیله آزمایشگاهی..." aria-label="جست‌وجو">
+    <select id="category" aria-label="دسته‌بندی">
+      <option value="all">همه دسته‌ها</option><option>ظروف شیشه‌ای</option><option>اندازه‌گیری</option><option>ابزار عمومی</option><option>ایمنی</option><option>گرمایشی</option>
+    </select>
+  </div>
+  <section class="grid" id="grid" aria-live="polite"></section>
+  <div class="empty" id="empty">وسیله‌ای با این مشخصات پیدا نشد.</div>
+</main>
+<footer>LABORA — راهنمای آموزشی تجهیزات آزمایشگاهی | محتوای آموزشی؛ استفاده عملی فقط با نظارت دبیر یا مسئول آزمایشگاه</footer>
+<dialog id="detail"><h2 id="detailTitle"></h2><div id="detailText"></div><button class="close" id="close">بستن</button></dialog>
+<script>
+const items=[
+ {name:"بشر",en:"Beaker",cat:"ظروف شیشه‌ای",icon:"🧪",desc:"ظرفی استوانه‌ای برای نگهداری، مخلوط‌کردن و گرم‌کردن برخی مایعات در شرایط مناسب. درجه‌بندی آن معمولاً تقریبی است و برای اندازه‌گیری دقیق حجم به کار نمی‌رود.",tip:"هنگام گرم‌کردن یا جابه‌جایی، باید از دستور دبیر و تجهیزات محافظتی پیروی کرد."},
+ {name:"ارلن",en:"Erlenmeyer Flask",cat:"ظروف شیشه‌ای",icon:"⚗️",desc:"ظرفی مخروطی با دهانه باریک است که برای مخلوط‌کردن محلول‌ها و انجام برخی واکنش‌ها کاربرد دارد. شکل آن کمک می‌کند هنگام چرخاندن، مایع کمتر به بیرون پاشیده شود.",tip:"از ارلن ترک‌خورده یا لب‌پریده استفاده نکنید."},
+ {name:"استوانه مدرج",en:"Graduated Cylinder",cat:"اندازه‌گیری",icon:"📏",desc:"برای اندازه‌گیری حجم مایعات با دقت بیشتر از بشر به کار می‌رود. خواندن حجم باید در راستای سطح چشم و با توجه به پایین منیسک انجام شود.",tip:"آن را روی سطح صاف قرار دهید و از خطای دید هنگام خواندن درجه‌ها پرهیز کنید."},
+ {name:"پیپت",en:"Pipette",cat:"اندازه‌گیری",icon:"💧",desc:"وسیله‌ای برای برداشتن و انتقال حجم مشخصی از مایع است. انواع مختلفی دارد و میزان دقت آن به نوع پیپت بستگی دارد.",tip:"هرگز برای مکش مایع از دهان استفاده نمی‌شود؛ از ابزار مکش مناسب استفاده کنید."},
+ {name:"بورت",en:"Burette",cat:"اندازه‌گیری",icon:"🧫",desc:"لوله مدرجی دارای شیر است که برای افزودن کنترل‌شده مایع، به‌ویژه در آزمایش‌های تیترسنجی، استفاده می‌شود.",tip:"کار با بورت باید طبق روش آموزش‌داده‌شده و با بررسی شیر و اتصالات انجام شود."},
+ {name:"ترازو",en:"Balance",cat:"اندازه‌گیری",icon:"⚖️",desc:"برای اندازه‌گیری جرم مواد استفاده می‌شود. ترازوی آزمایشگاهی می‌تواند دقت‌های متفاوتی داشته باشد.",tip:"ظرف یا ماده را مطابق دستور روی کفه قرار دهید و از ریختن مواد روی دستگاه جلوگیری کنید."},
+ {name:"دماسنج",en:"Thermometer",cat:"اندازه‌گیری",icon:"🌡️",desc:"برای اندازه‌گیری دما به کار می‌رود. دماسنج‌ها ممکن است مایع‌دار یا دیجیتال باشند و محدوده اندازه‌گیری متفاوتی داشته باشند.",tip:"محدوده دمای مجاز و شیوه استفاده از مدل موردنظر را بررسی کنید."},
+ {name:"میکروسکوپ",en:"Microscope",cat:"ابزار عمومی",icon:"🔬",desc:"برای مشاهده نمونه‌های بسیار کوچک با بزرگ‌نمایی استفاده می‌شود. تنظیم نور و وضوح تصویر به مشاهده بهتر کمک می‌کند.",tip:"برای جابه‌جایی، میکروسکوپ را با دو دست و طبق آموزش حمل کنید."},
+ {name:"ذره‌بین",en:"Magnifying Glass",cat:"ابزار عمومی",icon:"🔎",desc:"با یک عدسی همگرا، تصویر ظاهری بزرگ‌تری از اجسام کوچک ایجاد می‌کند و برای مشاهده جزئیات سطحی مفید است.",tip:"آن را در معرض نور شدید یا روی مواد حساس به گرما رها نکنید."},
+ {name:"هاون و دسته‌هاون",en:"Mortar and Pestle",cat:"ابزار عمومی",icon:"🥣",desc:"برای خرد و پودرکردن مواد جامد در مقیاس کوچک استفاده می‌شود. جنس آن می‌تواند چینی، شیشه‌ای یا مواد دیگر باشد.",tip:"پس از استفاده، طبق دستور آزمایشگاه تمیز و خشک شود."},
+ {name:"قیف",en:"Funnel",cat:"ظروف شیشه‌ای",icon:"🔻",desc:"برای انتقال مایعات یا مواد جامد دانه‌ای به دهانه ظروف باریک استفاده می‌شود. با کاغذ صافی می‌تواند در صاف‌کردن مخلوط‌ها نیز کاربرد داشته باشد.",tip:"قیف را متناسب با اندازه ظرف و نوع کار انتخاب کنید."},
+ {name:"لوله آزمایش",en:"Test Tube",cat:"ظروف شیشه‌ای",icon:"🧪",desc:"ظرفی باریک برای نگهداری، مخلوط‌کردن یا انجام واکنش در مقدار کم نمونه است.",tip:"دهانه لوله را هنگام گرم‌کردن هرگز به سمت خود یا دیگران نگیرید."},
+ {name:"چراغ الکلی",en:"Alcohol Burner",cat:"گرمایشی",icon:"🔥",desc:"یکی از منابع گرما در برخی آزمایشگاه‌های آموزشی است. استفاده از آن فقط در محیط مجاز و با نظارت مسئول آزمایشگاه انجام می‌شود.",tip:"به دلیل وجود شعله و ماده سوختنی، روشن‌کردن یا سوخت‌رسانی فقط باید توسط مسئول آموزش‌دیده انجام شود."},
+ {name:"سه‌پایه",en:"Tripod",cat:"گرمایشی",icon:"🔺",desc:"پایه‌ای برای نگه‌داشتن ظروف در برخی روش‌های گرم‌کردن است و معمولاً همراه توری نسوز استفاده می‌شود.",tip:"پس از گرم‌کردن، قطعات ممکن است داغ باشند؛ بدون اجازه به آن‌ها دست نزنید."},
+ {name:"توری نسوز",en:"Wire Gauze",cat:"گرمایشی",icon:"▦",desc:"روی سه‌پایه قرار می‌گیرد تا ظرف را نگه دارد و گرما را در سطح زیر ظرف پخش کند.",tip:"قبل از استفاده از سالم‌بودن توری و مناسب‌بودن آن برای کار مطمئن شوید."},
+ {name:"عینک ایمنی",en:"Safety Goggles",cat:"ایمنی",icon:"🥽",desc:"از چشم‌ها در برابر پاشش و ذرات احتمالی محافظت می‌کند. نوع مناسب باید با خطرهای آزمایش هماهنگ باشد.",tip:"در آزمایش‌هایی که دبیر تعیین می‌کند، عینک ایمنی باید درست و کامل استفاده شود."},
+ {name:"دستکش آزمایشگاهی",en:"Lab Gloves",cat:"ایمنی",icon:"🧤",desc:"برای کاهش تماس دست با برخی مواد یا آلودگی‌ها استفاده می‌شود. جنس دستکش باید با نوع ماده و فعالیت سازگار باشد.",tip:"دستکش جایگزین شستن دست و رعایت دستورالعمل ایمنی نیست."},
+ {name:"روپوش آزمایشگاهی",en:"Lab Coat",cat:"ایمنی",icon:"🥼",desc:"لباس محافظی برای پوشاندن لباس شخصی و کاهش تماس آن با آلودگی‌ها یا پاشش‌های احتمالی است.",tip:"روپوش باید اندازه مناسب داشته باشد و طبق مقررات آزمایشگاه پوشیده شود."},
+ {name:"گیره لوله آزمایش",en:"Test Tube Holder",cat:"ابزار عمومی",icon:"🗜️",desc:"برای نگه‌داشتن لوله آزمایش، به‌ویژه در شرایطی که احتمال گرم‌بودن آن وجود دارد، طراحی شده است.",tip:"از گیره سالم و متناسب با اندازه لوله استفاده کنید."},
+ {name:"اسپاتول",en:"Spatula",cat:"ابزار عمومی",icon:"🥄",desc:"ابزار کوچکی برای برداشتن و انتقال مقدار کمی از مواد جامد است. جنس آن می‌تواند فلزی یا پلاستیکی باشد.",tip:"برای جلوگیری از آلودگی، ابزار را بین مواد مختلف طبق دستور تمیز کنید."}
+];
+const grid=document.getElementById('grid'),search=document.getElementById('search'),category=document.getElementById('category'),empty=document.getElementById('empty'),dialog=document.getElementById('detail');
+function render(){
+ const q=search.value.trim().toLowerCase(),c=category.value;
+ const filtered=items.filter(x=>(c==='all'||x.cat===c)&&(`${x.name} ${x.en} ${x.cat} ${x.desc}`).toLowerCase().includes(q));
+ grid.innerHTML=filtered.map((x)=>`<article class="card"><div class="emoji">${x.icon}</div><div class="category">${x.cat} · ${x.en}</div><h2>${x.name}</h2><p>${x.desc.slice(0,95)}...</p><button type="button" data-name="${x.name}">مشاهده کاربرد</button></article>`).join('');
+ empty.style.display=filtered.length?'none':'block';
+ grid.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.name)));
+}
+function show(name){const x=items.find(i=>i.name===name);document.getElementById('detailTitle').textContent=`${x.name} (${x.en})`;document.getElementById('detailText').innerHTML=`<p>${x.desc}</p><p><strong>نکته ایمنی:</strong> ${x.tip}</p>`;dialog.showModal()}
+search.addEventListener('input',render);category.addEventListener('change',render);document.getElementById('close').addEventListener('click',()=>dialog.close());render();
+</script>
+</body>
+</html>
